@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREX AI</title>
+
+<style>
+:root {
+  --ice: #a9d8ff;
+  --silver: #c0c7d1;
+  --white: #ffffff;
+  --bg: #f4f8fd;
+  --text: #1d2b40;
+  --muted: #718198;
+  --border: #dce7f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #263b59;
+}
+
+.logo span {
+  color: #83b9ed;
+}
+
+.menu {
+  border: 0;
+  background: #edf5fd;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 28px 18px 100px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #fff, #e5f2ff);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px 24px;
+  margin-bottom: 28px;
+}
+
+.tag {
+  color: #6b9bc9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 14px 0 8px;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 25px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.assistant {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 19px 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.assistant:hover {
+  border-color: var(--ice);
+  transform: translateY(-2px);
+}
+
+.icon {
+  font-size: 26px;
+  margin-bottom: 13px;
+}
+
+.assistant h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.assistant p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.chat {
+  display: none;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back {
+  border: 0;
+  background: #edf5fd;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.messages {
+  min-height: 280px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.message {
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  max-width: 90%;
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.ai {
+  background: #edf5fd;
+  margin-right: auto;
+}
+
+.user {
+  background: #dceeff;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 9px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #8fc6f6;
+}
+
+.send {
+  background: #263b59;
+  color: white;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 18px;
+  font-weight: 600;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px;
+}
+
+@media (min-width: 650px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AUR<span>E</span>X</div>
+  <button class="menu" onclick="home()">⌂</button>
+</header>
+
+<main>
+
+<section id="home">
+  <div class="hero">
+    <div class="tag">YOUR INTELLIGENCE ECOSYSTEM</div>
+    <h1>One platform.<br>Many minds.</h1>
+    <p>
+      Meet your specialized AI assistants.
+      Choose a mind, ask anything, and explore new possibilities.
+    </p>
+  </div>
+
+  <h2 class="section-title">Choose your assistant</h2>
+
+  <div class="grid">
+
+    <button class="assistant" onclick="openChat('AUREX','General Intelligence')">
+      <div class="icon">✧</div>
+      <h3>General AI</h3>
+      <p>Your everyday intelligent assistant.</p>
+    </button>
+
+    <button class="assistant" onclick="openChat('SAGE','Learning Intelligence')">
+      <div class="icon">⌘</div>
+      <h3>Study AI</h3>
+      <p>Learn concepts and understand subjects.</p>
+    </button>
+
+    <button class="assistant" onclick="openChat('VAULT','Business Intelligence')">
+      <div class="icon">◈</div>
+      <h3>Business AI</h3>
+      <p>Ideas, strategy, and business planning.</p>
+    </button>
+
+    <button class="assistant" onclick="openChat('CIPHER','Coding Intelligence')">
+      <div class="icon">⌨</div>
+      <h3>Coding AI</h3>
+      <p>Programming, debugging, and software.</p>
+    </button>
+
+    <button class="assistant" onclick="openChat('SCRIBE','Writing Intelligence')">
+      <div class="icon">✎</div>
+      <h3>Writing AI</h3>
+      <p>Writing, editing, and communication.</p>
+    </button>
+
+    <button class="assistant" onclick="openChat('NOVA','Creative Intelligence')">
+      <div class="icon">✦</div>
+      <h3>Creative AI</h3>
+      <p>Stories, concepts, and imagination.</p>
+    </button>
+
+  </div>
+</section>
+
+<section id="chat" class="chat">
+  <div class="chat-header">
+    <div>
+      <strong id="assistantName">AUREX</strong>
+      <div id="assistantType" class="tag"></div>
+    </div>
+    <button class="back" onclick="home()">Back</button>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="message ai">
+      Welcome to AUREX. I'm your demo assistant. What would you like to explore?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="prompt" placeholder="Message your assistant..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="send" onclick="sendMessage()">Send</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  AUREX AI · Intelligence, redefined.<br>
+  Prototype version 0.1
+</footer>
+
+<script>
+let currentAssistant = "AUREX";
+
+function openChat(name, type) {
+  currentAssistant = name;
+  document.getElementById("assistantName").textContent = name;
+  document.getElementById("assistantType").textContent = type;
+  document.getElementById("home").style.display = "none";
+  document.getElementById("chat").style.display = "block";
+
+  document.getElementById("messages").innerHTML =
+    '<div class="message ai">Welcome. I am ' + name +
+    ', your demo assistant for ' + type +
+    '. What would you like help with?</div>';
+}
+
+function home() {
+  document.getElementById("home").style.display = "block";
+  document.getElementById("chat").style.display = "none";
+}
+
+function sendMessage() {
+  const input = document.getElementById("prompt");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const messages = document.getElementById("messages");
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = text;
+  messages.appendChild(userMessage);
+
+  input.value = "";
+
+  const reply = document.createElement("div");
+  reply.className = "message ai";
+  reply.textContent = currentAssistant +
+    " is currently in demo mode. A real AI model will be connected in a future update.";
+  messages.appendChild(reply);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
